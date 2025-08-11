@@ -1,0 +1,323 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeRentals India - Premium Bike Rental Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bike-card { transition: all 0.3s ease; }
+        .bike-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .booking-modal { display: none; }
+        .booking-modal.active { display: flex; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .indian-flag-colors { background: linear-gradient(to right, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%); }
+        .price-highlight { color: #e44d26; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-motorcycle text-2xl text-blue-600 mr-2"></i>
+                        <span class="text-xl font-bold text-gray-800">BikeRentals India</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#bikes" class="text-gray-700 hover:text-blue-600 transition-colors">Bikes</a>
+                    <a href="#locations" class="text-gray-700 hover:text-blue-600 transition-colors">Locations</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                        <button id="loginBtn" ... onclick="window.location.href='l.html'">
+    <i class="fas fa-user mr-2"></i>Login
+</button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Home</a>
+                <a href="#bikes" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Bikes</a>
+                <a href="#locations" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Locations</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Contact</a>
+            
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">
+                Ride India's Best Bikes
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+                Premium bike rentals across major Indian cities. From Royal Enfield to sports bikes, find your perfect ride.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('bikes')" class="bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-orange-600 transition-colors">
+                    <i class="fas fa-motorcycle mr-2"></i>Explore Bikes
+                </button>
+                <button onclick="openBookingModal()" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-calendar-alt mr-2"></i>Book Now
+                </button>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold">500+</div>
+                    <div class="text-sm opacity-80">Premium Bikes</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold">8</div>
+                    <div class="text-sm opacity-80">Major Cities</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold">10K+</div>
+                    <div class="text-sm opacity-80">Happy Customers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold">24/7</div>
+                    <div class="text-sm opacity-80">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Bikes Section -->
+    <section id="bikes" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Premium Fleet</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Choose from our extensive collection of well-maintained bikes across different categories</p>
+            </div>
+
+            <!-- Bike Categories Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterBikes('all')" class="filter-btn active bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors">All Bikes</button>
+                <button onclick="filterBikes('cruiser')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">Cruiser</button>
+                <button onclick="filterBikes('sports')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">Sports</button>
+                <button onclick="filterBikes('commuter')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">Commuter</button>
+            </div>
+
+            <!-- Bikes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="bikesGrid">
+                <!-- Royal Enfield Classic 350 -->
+                <div class="bike-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="cruiser">
+                    <div class="relative">
+                        <img src="https://www.royalenfield.com/content/dam/royal-enfield/motorcycles/new-classic-350/studio-shots/new/gun-grey.png" alt="Royal Enfield Classic 350" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Available</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Royal Enfield Classic 350</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">(4.8/5)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="price-highlight text-2xl font-bold">₹800/day</span>
+                            <span class="text-sm text-gray-600">350cc</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div><i class="fas fa-gas-pump mr-2"></i>35 kmpl</div>
+                            <div><i class="fas fa-users mr-2"></i>Single/Double Seat</div>
+                        </div>
+                        <button onclick="selectBike('Royal Enfield Classic 350', 800)" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Honda CB Shine -->
+                <div class="bike-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="commuter">
+                    <div class="relative">
+                        <img src="https://cdn.bikedekho.com/processedimages/honda/shine-bs6/source/shine-bs6649193c1c79aa.jpg" alt="Honda CB Shine" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Available</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Honda CB Shine</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">(4.5/5)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="price-highlight text-2xl font-bold">₹400/day</span>
+                            <span class="text-sm text-gray-600">125cc</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div><i class="fas fa-gas-pump mr-2"></i>65 kmpl</div>
+                            <div><i class="fas fa-users mr-2"></i>Single/Double Seat</div>
+                        </div>
+                        <button onclick="selectBike('Honda CB Shine', 400)" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bajaj Pulsar 150 -->
+                <div class="bike-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="sports">
+                    <div class="relative">
+                        <img src="https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/pulsar-150-2024/360-degree/single-disc/red/00.png" alt="Bajaj Pulsar 150" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Available</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bajaj Pulsar 150</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">(4.7/5)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="price-highlight text-2xl font-bold">₹600/day</span>
+                            <span class="text-sm text-gray-600">150cc</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div><i class="fas fa-gas-pump mr-2"></i>45 kmpl</div>
+                            <div><i class="fas fa-users mr-2"></i>Single/Double Seat</div>
+                        </div>
+                        <button onclick="selectBike('Bajaj Pulsar 150', 600)" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Splendor Plus -->
+                <div class="bike-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="commuter">
+                    <div class="relative">
+                        <img src="https://www.heromotocorp.com/content/dam/hero-commerce/in/en/products/practical/content-fragments/splendor-plus/assets/splendor-plus-desktop.jpg" alt="Hero Splendor Plus" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Available</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Hero Splendor Plus</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">(4.3/5)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="price-highlight text-2xl font-bold">₹350/day</span>
+                            <span class="text-sm text-gray-600">97cc</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div><i class="fas fa-gas-pump mr-2"></i>70 kmpl</div>
+                            <div><i class="fas fa-users mr-2"></i>Single/Double Seat</div>
+                        </div>
+                        <button onclick="selectBike('Hero Splendor Plus', 350)" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Service Locations</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">We operate in major Indian cities with multiple pickup and drop-off points</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-city text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Delhi NCR</h3>
+                    <p class="text-gray-600 text-sm mb-4">15+ pickup points</p>
+                    <div class="space-y-1 text-xs text-gray-500">
+                        <div>Connaught Place</div>
+                        <div>Karol Bagh</div>
+                        <div>Gurgaon</div>
+                        <div>Noida</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-city text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Mumbai</h3>
+                    <p class="text-gray-600 text-sm mb-4">12+ pickup points</p>
+                    <div class="space-y-1 text-xs text-gray-500">
+                        <div>Bandra</div>
+                        <div>Andheri</div>
+                        <div>Thane</div>
+                        <div>Navi Mumbai</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-city text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Bangalore</h3>
+                    <p class="text-gray-600 text-sm mb-4">10+ pickup points</p>
+                    <div class="space-y-1 text-xs text-gray-500">
+                        <div>MG Road</div>
+                        <div>Koramangala</div>
+                        <div>Whitefield</div>
+                        <div>Electronic City</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-city text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Chennai</h3>
+                    <p class="text-gray-600 text-sm mb-4">8+ pickup points</p>
+                    <div class="space-y-1 text-xs text-gray-500">
+                        <div>T Nagar</div>
+                        <div>Anna Nagar</div>
+                        <div>OMR</div>
+                        <div>Airport</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Cities -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                <div class="text-center p-4 bg-white rounded-lg shadow">
+                    <h4 class="font-semibold text-gray-800">Hyderabad</h4>
+                    <p class="text-sm text-gray-600">6+ locations</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow">
+                    <h4 class="font-semibold text-gray-800">Pune</h4>
+                    <p class="text-sm text-gray-600">8+ locations</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow">
+                    <h4 class="font-semibold text-gray-800">Kolkata</h4>
+                    <p class="text-sm text-gray-600">5+ locations</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow">
+                    <h4 class="font-semibold text-gray-800">Ahmedabad</h4>
+                    <p class="text-sm text-gray-600">4+ locations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h
